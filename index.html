@@ -3,173 +3,201 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday, Sami!</title>
+    <title>Joyeux Anniversaire Sami</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
         body {
-            font-family: 'Courier New', Courier, monospace;
-            background-color: #1a2f1a; /* Nature dark green */
-            color: #f0f3f0;
+            background-color: #f3f0f9; /* Light soft purple/grey */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
+            padding: 20px;
+            color: #5b507a; /* Deep lavender text */
             min-height: 100vh;
-            overflow-x: hidden;
-            padding: 20px 0;
         }
 
-        /* Birthday Pop-up Terminal */
-        .terminal-card {
-            background: #111;
-            border: 2px solid #4caf50;
-            border-radius: 8px;
-            width: 90%;
-            max-width: 600px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+        /* --- STYLE DE L'ENVELOPPE --- */
+        .envelope-wrapper {
+            cursor: pointer;
+            transition: 0.5s;
             text-align: center;
+            margin-top: 100px;
         }
 
-        .terminal-header {
+        .envelope {
+            font-size: 150px;
+            display: block;
+            line-height: 1;
+        }
+
+        .click-text {
+            font-weight: bold;
+            margin-top: 20px;
+            color: #7097d1; /* Pastel Blue */
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+
+        /* --- CONTENU CACHÉ AU DÉBUT --- */
+        #mainContent {
+            display: none; /* Hidden until envelope is clicked */
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        /* --- STYLES DU CONTENU --- */
+        h1 { 
+            font-size: 2.5rem; 
+            color: #5b507a;
+            text-shadow: 2px 2px #ffdee9; /* Soft Pink shadow */
+            text-align: center; 
+            margin-bottom: 5px;
+        }
+
+        /* Red John Symbol Style */
+        .red-john-symbol {
+            font-size: 2.2rem;
+            color: #cc0000; /* Darker blood red */
+            font-weight: bold;
+            margin: 5px 0 15px 0;
+            letter-spacing: 2px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+
+        .hobby-icons { 
+            font-size: 40px; 
+            margin: 15px; 
+            animation: bounce 2s infinite; 
+        }
+
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* Custom Code Themed Card */
+        .code-section {
+            background: #2b2d42;
+            color: #edf2f4;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            border-radius: 10px;
+            width: 100%;
+            border-left: 5px solid #a3bded; /* Soft blue accent */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
             text-align: left;
-            color: #4caf50;
             font-size: 0.9rem;
+        }
+        .comment { color: #6c757d; }
+        .keyword { color: #ffb7b2; }
+        .string { color: #b5e2fa; }
+
+        /* Letter Styling */
+        .letter-content {
+            background: white; 
+            border-left: 5px solid #ffccd5; /* Pastel Pink Border */
+            border-right: 5px solid #a3bded; /* Pastel Blue Border */
+            padding: 30px;
+            width: 100%; 
+            border-radius: 12px; 
+            box-shadow: 0 6px 20px rgba(163, 189, 237, 0.15);
+            line-height: 1.7;
+            color: #4a4e69;
+            margin-bottom: 30px;
+        }
+
+        .letter-content h3 {
+            color: #5b507a;
             margin-bottom: 15px;
-            border-bottom: 1px solid #333;
+            font-size: 1.4rem;
+            border-bottom: 2px dashed #f0e6ff;
             padding-bottom: 5px;
         }
 
-        h1 {
-            color: #81c784;
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
-
-        .code-block {
-            background: #1e1e1e;
-            padding: 15px;
-            border-radius: 5px;
-            text-align: left;
-            margin: 15px 0;
-            font-size: 0.85rem;
-            overflow-x: auto;
-            border-left: 3px solid #81c784;
-        }
-
-        .comment { color: #6a9955; }
-        .keyword { color: #569cd6; }
-        .string { color: #ce9178; }
-
-        /* Hobbies Grid */
-        .hobbies-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .hobby-box {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 15px;
-            border-radius: 5px;
-            border: 1px solid #333;
-            transition: transform 0.3s, border-color 0.3s;
-        }
-
-        .hobby-box:hover {
-            transform: translateY(-5px);
-            border-color: #81c784;
-        }
-
-        .icon {
-            font-size: 1.8rem;
-            margin-bottom: 5px;
-        }
-
-        .hobby-title {
-            font-weight: bold;
-            color: #fff;
-            margin-bottom: 5px;
-        }
-
-        .hobby-desc {
-            font-size: 0.75rem;
-            color: #a0b5a0;
-        }
-
-        /* Personal Card Style */
-        .birthday-card-wish {
-            background: rgba(255, 255, 255, 0.08);
-            border-left: 4px solid #81c784;
-            padding: 20px;
-            margin: 25px 0;
-            border-radius: 4px;
-            text-align: left;
-            line-height: 1.6;
-        }
-
-        .card-text {
+        .letter-text {
+            font-size: 1.05rem;
             font-style: italic;
-            color: #e0e0e0;
-            font-size: 0.95rem;
             white-space: pre-line;
         }
 
-        /* Footer Button */
-        .btn {
-            background: #4caf50;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            font-family: inherit;
-            font-size: 1rem;
-            border-radius: 4px;
-            cursor: pointer;
-            margin-top: 10px;
-            transition: background 0.2s;
+        .signature {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #7097d1;
+            display: flex;
+            align-items: center;
+            gap: 5px;
         }
 
-        .btn:hover {
-            background: #45a049;
+        button { 
+            background-color: #8e9aaf; 
+            color: white; 
+            border: none; 
+            padding: 12px 25px; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        button:hover { 
+            background-color: #7097d1; 
+            transform: translateY(-2px);
         }
     </style>
 </head>
 <body>
 
-    <div class="terminal-card">
-        <div class="terminal-header">
-            $ run sami_birthday_wish.py — Success
-        </div>
+    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+        <div class="envelope">✉️</div>
+        <div class="click-text">Click to open your surprise, Sami...</div>
+    </div>
+
+    <div id="mainContent">
+        <h1>🎉 Happy Birthday, Sami! 🎉</h1>
+        <div class="red-john-symbol">🩸🙂</div>
         
-        <h1>Happy Birthday, Sami! 🥳</h1>
-        <p>Wishing an awesome year ahead to a great coder, creator, and explorer.</p>
+        <div class="hobby-icons">💻 📸 🎸 🌲</div>
 
-        <div class="code-block">
-            <span class="comment"># A special function for your day</span><br>
-            <span class="keyword">def</span> <span class="string">celebrate_birthday</span>(sami):<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;happiness = <span class="keyword">True</span><br>
-            &nbsp;&nbsp;&nbsp;&nbsp;skills = skills + 100<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"Keep rocking and exploring!"</span>)<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> happiness
+        <div class="code-section">
+            <span class="comment">// A special function for your birthday</span><br>
+            <span class="keyword">function</span> <span class="string">celebrateSami</span>() {<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;let happiness = <span class="keyword">true</span>;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;let photographySkills = <span class="string">"infinite"</span>;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;console.log(<span class="string">"Keep exploring the world!"</span>);<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> happiness;<br>
+            }
         </div>
 
-        <div class="hobbies-container">
-            <div class="hobby-box">
-                <div class="icon">💻</div>
-                <div class="hobby-title">Coding</div>
-                <div class="hobby-desc">May your bugs be few and your logic always clean.</div>
-            </div>
-            <div class="hobby-box">
-                <div class="icon">📸</div>
-                <div class="hobby-title">Photography</div>
-                <div class="hobby-desc">Keep capturing the perfect light and perspective.</div>
-            </div>
-            <div class="hobby-box">
-                <div class="icon">🎸</div>
-                <div class="hobby-title">Guitar</div>
-                <div class="hobby-desc">Keep finding the
+        <div class="letter-content">
+            <h3>✉️ My Wish to You</h3>
+            <p class="letter-text">"habi borsday sami sbe3 thank you for helping me out ou i wish you the best in your life wlah inchaelah dir chi haja li tfrhek and i hope you visit the world and photograph every part of it cause you are an amazing photographer ou twled chi bz9oul kaychbhlek ou good luck lah yfrhek ou yb3ed 3Lik cher"</p>
+            <div class="signature">Happy Birthday! 🩸🙂</div>
+        </div>
+
+        <button onclick="triggerAlert()">Click for a Final Toast</button>
+    </div>
+
+    <script>
+        function openEnvelope() {
+            // Hide envelope wrapper
+            document.getElementById('envelope').style.display = 'none';
+            // Show main birthday content smoothly
+            const mainContent = document.getElementById('mainContent');
+            mainContent.style.display = 'flex';
+        }
+
+        function triggerAlert() {
+            alert("✨ Have an amazing birthday, Sami! May your code compile on the first try, your guitar stay in perfect tune, and your lenses capture pure beauty everywhere you travel! 🥂🎉");
+        }
+    </script>
+</body>
+</html>
