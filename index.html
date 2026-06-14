@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Sami!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #1a2f1a; /* Nature dark green */
+            color: #f0f3f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px 0;
+        }
+
+        /* Birthday Pop-up Terminal */
+        .terminal-card {
+            background: #111;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            text-align: center;
+        }
+
+        .terminal-header {
+            text-align: left;
+            color: #4caf50;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+
+        h1 {
+            color: #81c784;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: left;
+            margin: 15px 0;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            border-left: 3px solid #81c784;
+        }
+
+        .comment { color: #6a9955; }
+        .keyword { color: #569cd6; }
+        .string { color: #ce9178; }
+
+        /* Hobbies Grid */
+        .hobbies-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .hobby-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #333;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .hobby-box:hover {
+            transform: translateY(-5px);
+            border-color: #81c784;
+        }
+
+        .icon {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .hobby-title {
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .hobby-desc {
+            font-size: 0.75rem;
+            color: #a0b5a0;
+        }
+
+        /* Personal Card Style */
+        .birthday-card-wish {
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid #81c784;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .card-text {
+            font-style: italic;
+            color: #e0e0e0;
+            font-size: 0.95rem;
+            white-space: pre-line;
+        }
+
+        /* Footer Button */
+        .btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-family: inherit;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="terminal-card">
+        <div class="terminal-header">
+            $ run sami_birthday_wish.py — Success
+        </div>
+        
+        <h1>Happy Birthday, Sami! 🥳</h1>
+        <p>Wishing an awesome year ahead to a great coder, creator, and explorer.</p>
+
+        <div class="code-block">
+            <span class="comment"># A special function for your day</span><br>
+            <span class="keyword">def</span> <span class="string">celebrate_birthday</span>(sami):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;happiness = <span class="keyword">True</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;skills = skills + 100<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(<span class="string">"Keep rocking and exploring!"</span>)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> happiness
+        </div>
+
+        <div class="hobbies-container">
+            <div class="hobby-box">
+                <div class="icon">💻</div>
+                <div class="hobby-title">Coding</div>
+                <div class="hobby-desc">May your bugs be few and your logic always clean.</div>
+            </div>
+            <div class="hobby-box">
+                <div class="icon">📸</div>
+                <div class="hobby-title">Photography</div>
+                <div class="hobby-desc">Keep capturing the perfect light and perspective.</div>
+            </div>
+            <div class="hobby-box">
+                <div class="icon">🎸</div>
+                <div class="hobby-title">Guitar</div>
+                <div class="hobby-desc">Keep finding the
